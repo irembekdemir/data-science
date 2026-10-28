@@ -1,6 +1,6 @@
-# Data Science Course - Homework & Notes
+# Data Science  - Homework & Notes
 
-This repository contains my solutions, summaries, and notes for the **[AID201-203Fundamentals of Data Science]** course taken at **[Hacettepe University]** during **[Fall 2026]**.
+This repository contains my solutions, summaries, and notes for the **AID201-203 Fundamentals of Data Science** course taken at **Hacettepe University** during **Fall 2026**.
 
 ## 📚 Acknowledgments & Credits
 The initial notebook skeletons, homework prompts, and datasets provided in this repository are the intellectual property of the course instructors.
