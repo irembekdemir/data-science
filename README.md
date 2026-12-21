@@ -20,7 +20,7 @@ An end-to-end pipeline built on real Formula 1 timing and weather data via [`Fas
 👉 Full write-up, results and how to run it: [`f1-stint-telemetry-analysis/README.md`](f1-stint-telemetry-analysis/README.md)
 
 
-## 🗂️ Repository Structure
+## Projects
 
 ```text
 .
