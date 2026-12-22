@@ -1,4 +1,4 @@
-"""Loading and cleaning: IM3 data center atlas + WRI Aqueduct 4.0 tables and basin geometries."""
+"""Loading and cleaning: data center locations + WRI Aqueduct 4.0 tables and basin geometries."""
 from __future__ import annotations
 
 import re
@@ -65,7 +65,7 @@ def _clean_no_data(df: pd.DataFrame) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------
-# Data centers (PNNL IM3 Open Source Data Center Atlas)
+# Data centers (OpenStreetMap via fetch_datacenters.py; IM3 atlas CSV also works)
 # --------------------------------------------------------------------------
 def classify_operator(operator: str | float, name: str | float) -> str:
     """Map free-text OSM operator/name to a hyperscaler label or 'Other / unknown'."""
@@ -77,7 +77,7 @@ def classify_operator(operator: str | float, name: str | float) -> str:
 
 
 def load_datacenters(csv_path: str | Path) -> gpd.GeoDataFrame:
-    """Load IM3 atlas CSV as WGS84 points; drop rows without coordinates and duplicate OSM ids."""
+    """Load a data center CSV as WGS84 points; drop rows without coordinates and duplicate OSM ids."""
     df = pd.read_csv(csv_path, low_memory=False)
     lat_col = _find_column(df, ["lat", "latitude"])
     lon_col = _find_column(df, ["lon", "lng", "longitude"])
@@ -116,7 +116,7 @@ def load_baseline_table(path: str | Path, layer: str | None = "baseline_annual",
     missing = [c for c in needed if c not in df.columns]
     if missing:
         raise KeyError(f"Baseline table is missing columns {missing}. Is this the baseline annual file?")
-    df = df[df["gid_0"] == country].copy()
+    df = df[(df["gid_0"] == country) & df["pfaf_id"].notna()].copy()  # -9999 pfaf_id = no basin
     df["pfaf_id"] = df["pfaf_id"].astype("int64")
     keep = ["pfaf_id", "gid_1", "name_1", "area_km2"] + [c for c in BASIN_COLUMNS if c in df.columns]
     return df[[c for c in keep if c in df.columns]].reset_index(drop=True)
@@ -138,7 +138,8 @@ def load_basin_geometries(path: str | Path, layer: str | None = None,
     gdf = gpd.read_file(path, layer=_pick_layer(path, layer), bbox=bbox)
     pfaf_col = _find_column(gdf, ["pfaf_id", "PFAF_ID"])
     gdf = gdf[[pfaf_col, "geometry"]].rename(columns={pfaf_col: "pfaf_id"})
-    gdf = gdf[gdf.geometry.notna() & ~gdf.geometry.is_empty]
+    gdf = gdf[gdf.geometry.notna() & ~gdf.geometry.is_empty & gdf["pfaf_id"].notna()]
+    gdf = gdf[gdf["pfaf_id"] > 0]  # drop -9999 / 0 placeholder ids
     gdf["pfaf_id"] = gdf["pfaf_id"].astype("int64")
     if gdf.crs is None:
         gdf = gdf.set_crs(WGS84)

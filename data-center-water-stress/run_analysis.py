@@ -2,7 +2,7 @@
 
 Example:
     python run_analysis.py \
-        --datacenters data/raw/im3_open_source_data_center_atlas.csv \
+        --datacenters data/raw/osm/osm_datacenters.csv \
         --aqueduct-baseline data/raw/aqueduct40/baseline_annual.csv \
         --aqueduct-future data/raw/aqueduct40/future_annual.csv \
         --basins data/raw/aqueduct40/Aq40.gdb --basins-layer baseline_annual
@@ -26,7 +26,7 @@ from src import visualize as viz
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Are US data centers concentrated in water-stressed basins?")
-    p.add_argument("--datacenters", required=True, help="IM3 Open Source Data Center Atlas CSV")
+    p.add_argument("--datacenters", required=True, help="Data center CSV with lat, lon, state (from fetch_datacenters.py)")
     p.add_argument("--aqueduct-baseline", required=True,
                    help="Aqueduct 4.0 baseline annual table (.csv, or .gdb/.gpkg with --baseline-layer)")
     p.add_argument("--baseline-layer", default="baseline_annual")

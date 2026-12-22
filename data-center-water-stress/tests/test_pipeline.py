@@ -45,6 +45,8 @@ def synthetic(tmp_path: Path) -> dict[str, Path]:
     })
     # A no-data row that must be ignored.
     baseline.loc[len(baseline)] = [999999, "USA", "USA.3_1", "Arizona", 500.0, -9999, -9999, -9999, "No Data"]
+    # A piece with no basin (pfaf_id = -9999) must be dropped, not crash the int cast.
+    baseline.loc[len(baseline)] = [-9999, "USA", "USA.3_1", "Arizona", 50.0, 0.1, 1.0, 1, "Low"]
     baseline_path = tmp_path / "baseline.csv"
     baseline.to_csv(baseline_path, index=False)
 

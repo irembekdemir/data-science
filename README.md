@@ -19,18 +19,22 @@ An end-to-end pipeline built on real Formula 1 timing and weather data via [`Fas
 
 👉 Full write-up, results and how to run it: [`f1-stint-telemetry-analysis/README.md`](f1-stint-telemetry-analysis/README.md)
 
-## 💧 Data Centers & Water Stress *(in progress)*
+## 💧 Data Centers & Water Stress
 
 [`data-center-water-stress/`](data-center-water-stress/)
 
-A geospatial pipeline that tests whether US data centers are concentrated in water-stressed river basins. Data center locations come from OpenStreetMap; water stress comes from [WRI Aqueduct 4.0](https://www.wri.org/data/aqueduct-global-maps-40-data) at the HydroBASIN level-6 sub-basin scale.
+A geospatial pipeline that places 1,893 US data centers from OpenStreetMap into their river sub-basins and tests whether they are concentrated in water-stressed basins, using [WRI Aqueduct 4.0](https://www.wri.org/data/aqueduct-global-maps-40-data) at the HydroBASIN level-6 scale.
 
 - **Spatial join:** assigns each data center to its sub-basin (point-in-polygon, with nearest-basin snapping in an equal-area projection)
-- **Inference:** a state-stratified null model compares the observed share in stressed basins with random sites in the same states; bootstrap and permutation tests compare hyperscalers with other operators
+- **Inference:** a state-stratified null model compares the observed share with random sites in the same states; bootstrap and permutation tests compare hyperscalers with other operators
 - **Future exposure:** tracks today's data center basins under three CMIP6 scenarios for 2030, 2050 and 2080
-- **Scope:** measures *exposure*, not causal impact; limitations are documented in the project README
+- **Key result:** **38.4%** of data centers sit in High or Extremely high water-stress basins, against **25.0%** expected within the same states (**1.5×**, p < 0.001). Under the pessimistic scenario the share rises to **49.4%** by 2080
 
-👉 Method, data sources and limitations: [`data-center-water-stress/README.md`](data-center-water-stress/README.md)
+<p align="center">
+  <img src="data-center-water-stress/assets/map_datacenters_water_stress.png" width="700" alt="US data centers over Aqueduct baseline water stress">
+</p>
+
+👉 Method, results and limitations: [`data-center-water-stress/README.md`](data-center-water-stress/README.md)
 
 ## 🗂️ Repository Structure
 
@@ -43,6 +47,7 @@ A geospatial pipeline that tests whether US data centers are concentrated in wat
 │   ├── assets/
 │   └── src/
 └── data-center-water-stress/
+    ├── fetch_datacenters.py
     ├── run_analysis.py
     ├── requirements.txt
     ├── data/
