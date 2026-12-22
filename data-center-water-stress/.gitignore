@@ -1,0 +1,11 @@
+# data & outputs
+data/raw/*
+!data/raw/.gitkeep
+outputs/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
